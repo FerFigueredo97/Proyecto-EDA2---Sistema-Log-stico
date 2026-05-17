@@ -6,18 +6,18 @@ int main() {
     Grafo redLogistica;
 
     // 1. CREAR LAS CIUDADES (Nodos)
-    // Asignamos un ID único a cada una de las 9 ciudades relevadas.
+    // se asigna id automaticamente al agregarlas al grafo
     // (Las coordenadas X e Y son inventadas por ahora, se ajustarán cuando pongamos el TImage).
-    Ciudad* mendoza = new Ciudad(0, "Mendoza Capital", 100, 100);
-    Ciudad* lasCatitas = new Ciudad(1, "Las Catitas", 200, 100);
-    Ciudad* sanCarlos = new Ciudad(2, "San Carlos", 100, 200);
-    Ciudad* sanRafael = new Ciudad(3, "San Rafael", 150, 300);
-    Ciudad* alvear = new Ciudad(4, "Gral. Alvear", 250, 350);
-    Ciudad* puntaAgua = new Ciudad(5, "Punta del Agua", 300, 400);
-    Ciudad* elNihuil = new Ciudad(6, "El Nihuil", 150, 400);
-    Ciudad* laJaula = new Ciudad(7, "La Jaula", 100, 350);
-    Ciudad* malargue = new Ciudad(8, "Malargue", 100, 500);
-	// Nota: El ID de cada ciudad corresponde a su posición en el arreglo del grafo, lo que facilita la conexión de rutas posteriormente. (lo escribio la IA, no yo)
+    Ciudad* mendoza = new Ciudad("Mendoza Capital", 100, 100);
+    Ciudad* lasCatitas = new Ciudad("Las Catitas", 200, 100);
+    Ciudad* sanCarlos = new Ciudad("San Carlos", 100, 200);
+    Ciudad* sanRafael = new Ciudad("San Rafael", 150, 300);
+    Ciudad* alvear = new Ciudad("Gral. Alvear", 250, 350);
+    Ciudad* puntaAgua = new Ciudad("Punta del Agua", 300, 400);
+    Ciudad* elNihuil = new Ciudad("El Nihuil", 150, 400);
+    Ciudad* laJaula = new Ciudad("La Jaula", 100, 350);
+    Ciudad* malargue = new Ciudad("Malargue", 100, 500);
+	
 
     // 2. AGREGARLAS AL GRAFO
     redLogistica.agregarCiudad(mendoza);
@@ -34,32 +34,32 @@ int main() {
     // Usamos las distancias en KM extraídas exactamente de las tablas
 
     // Conexiones desde Mendoza
-    redLogistica.conectarRuta(0, 1, 91);  // Mendoza - Las Catitas
-    redLogistica.conectarRuta(0, 2, 106); // Mendoza - San Carlos
+    redLogistica.conectarRuta(mendoza->getId(), lasCatitas->getId(), 91);  // Mendoza - Las Catitas
+    redLogistica.conectarRuta(mendoza->getId(), sanCarlos->getId(), 106); // Mendoza - San Carlos
 
     // Conexiones desde Las Catitas
-    redLogistica.conectarRuta(1, 4, 195); // Las Catitas - Gral. Alvear
+    redLogistica.conectarRuta(lasCatitas->getId(), alvear->getId(), 195); // Las Catitas - Gral. Alvear
 
     // Conexiones desde San Carlos
-    redLogistica.conectarRuta(2, 3, 132); // San Carlos - San Rafael
-    redLogistica.conectarRuta(2, 4, 216); // San Carlos - Gral. Alvear
-    redLogistica.conectarRuta(2, 7, 123); // San Carlos - La Jaula
-    redLogistica.conectarRuta(2, 8, 222); // San Carlos - Malargue
+    redLogistica.conectarRuta(sanCarlos->getId(), sanRafael->getId(), 132); // San Carlos - San Rafael
+    redLogistica.conectarRuta(sanCarlos->getId(), alvear->getId(), 216); // San Carlos - Gral. Alvear
+    redLogistica.conectarRuta(sanCarlos->getId(), laJaula->getId(), 123); // San Carlos - La Jaula
+    redLogistica.conectarRuta(sanCarlos->getId(), malargue->getId(), 222); // San Carlos - Malargue
 
 
     // Conexiones desde San Rafael
-    redLogistica.conectarRuta(3, 4, 85);  // San Rafael - Gral. Alvear
-    redLogistica.conectarRuta(3, 6, 73);  // San Rafael - El Nihuil
-    redLogistica.conectarRuta(3, 8, 186); // San Rafael - Malargue
+    redLogistica.conectarRuta(sanRafael->getId(), alvear->getId(), 85);  // San Rafael - Gral. Alvear
+    redLogistica.conectarRuta(sanRafael->getId(), elNihuil->getId(), 73);  // San Rafael - El Nihuil
+    redLogistica.conectarRuta(sanRafael->getId(), malargue->getId(), 186); // San Rafael - Malargue
 
     // Conexiones desde Gral. Alvear
-    redLogistica.conectarRuta(4, 5, 93);  // Gral. Alvear - Punta del Agua
-    redLogistica.conectarRuta(4, 6, 150); // Gral. Alvear - El Nihuil
+    redLogistica.conectarRuta(alvear->getId(), puntaAgua->getId(), 93);  // Gral. Alvear - Punta del Agua
+    redLogistica.conectarRuta(alvear->getId(), elNihuil->getId(), 150); // Gral. Alvear - El Nihuil
 
     // Conexiones hacia Malargue desde el Sur
-    redLogistica.conectarRuta(5, 8, 230); // Punta del Agua - Malargue
-    redLogistica.conectarRuta(6, 8, 157); // El Nihuil - Malargue
-    redLogistica.conectarRuta(7, 8, 109); // La Jaula - Malargue
+    redLogistica.conectarRuta(puntaAgua->getId(), malargue->getId(), 230); // Punta del Agua - Malargue
+    redLogistica.conectarRuta(elNihuil->getId(), malargue->getId(), 157); // El Nihuil - Malargue
+    redLogistica.conectarRuta(laJaula->getId(), malargue->getId(), 109); // La Jaula - Malargue
 
     // 4. MOSTRAR LA RED
     std::cout << "--- ESTADO INICIAL DE LA RED LOGISTICA ---\n";

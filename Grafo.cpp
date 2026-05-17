@@ -21,15 +21,68 @@ Grafo::Grafo() {
     }
 }
 
-void Grafo::agregarCiudad(Ciudad* nuevaCiudad) {
-    if (cantidadNodos < MAX_NODOS) { 
-		if (verificarNombreCiudad(nuevaCiudad->getNombre(), ciudades, cantidadNodos) != -1) {
-			std::cout << "Error: El nombre de la ciudad '" << nuevaCiudad->getNombre() << "' ya existe en el grafo. No se puede agregar.\n";
-			return;
-		}
-        ciudades[nuevaCiudad->getId()] = nuevaCiudad;
-        cantidadNodos++;
+int Grafo::obtenerIdCiudad() {
+    for (int i = 0; i < MAX_NODOS; i++) {
+        if (ciudades[i] == nullptr) {
+            return i;
+        }
+	}
+    return -1;
+}
+
+static std::string aMinusculas(std::string s) {
+    std::transform(s.begin(), s.end(), s.begin(),
+        [](unsigned char c) { return std::tolower(c); });
+	return s;
+}   
+
+bool Grafo::nombreYaExiste(const std::string& nombre) {
+    std::string nombreMinusculas = aMinusculas(nombre);
+    for (int i = 0; i < MAX_NODOS; i++) {
+        if (ciudades[i] !=nullptr && aMinusculas(ciudades[i]->getNombre()) == nombreMinusculas) {
+            return true;
+        }
     }
+    return false;
+}
+
+bool Grafo::coordenadasYaExisten(int x, int y) {
+    for (int i = 0; i < MAX_NODOS; i++) {
+		if (ciudades[i] != nullptr &&
+            ciudades[i]->getX() == x && 
+            ciudades[i]->getY() == y) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool Grafo::agregarCiudad(Ciudad* nuevaCiudad) {
+
+    //verificamos si ya existe la ciudad ingresada
+    if(nombreYaExiste(nuevaCiudad->getNombre())) {
+        std::cout << "Error: Ya existe una ciudad llamada '" << nuevaCiudad->getNombre() << "'.\n";
+        return false;
+	}
+
+    //verificamos que no exista otra ciudad con las mismas coordenadas
+    if (coordenadasYaExisten(nuevaCiudad->getX(), nuevaCiudad->getY())) {
+        std::cout << "Error: Ya existe una ciudad en las coordenadas (" << nuevaCiudad->getX() << ", " << nuevaCiudad->getY() << ").\n";
+        return false;
+    }
+
+	//asignamos id libre    
+    int idLibre = obtenerIdCiudad();
+    if(idLibre==-1){
+        std::cout << "Error: No se pueden agregar más ciudades, capacidad máxima alcanzada.\n";
+        return false;
+    }
+
+	//asignamos el id y regisramos la ciudad en el grafo
+	nuevaCiudad->setId(idLibre);
+	ciudades[idLibre] = nuevaCiudad;
+	cantidadNodos++;
+    return true;
 }
 
 void Grafo::conectarRuta(int idOrigen, int idDestino, int distancia) {
@@ -69,22 +122,4 @@ void Grafo::imprimirMatriz() {
         }
         std::cout << "\n";
     }
-}
-
-//Función para verificar si el nombre de la ciudad ya existe en el grafo, evita clones de ciudades con el mismo nombre (aunque con diferente ID).
-int verificarNombreCiudad(std::string nuevaCiudadNombre, Ciudad* ciudades[], int cantidadNodos) {
-
-    std::transform(nuevaCiudadNombre.begin(), nuevaCiudadNombre.end(), nuevaCiudadNombre.begin(),
-        [](unsigned char c) { return std::tolower(c); });
-    
-    for (int i = 0; i < cantidadNodos; i++) {
-        std::string nombreExistente = ciudades[i]->getNombre();    
-        std::transform(nombreExistente.begin(), nombreExistente.end(), nombreExistente.begin(),
-            [](unsigned char c) { return std::tolower(c); });
-
-		if (nuevaCiudadNombre == nombreExistente) {
-            return i;
-		}
-	}
-    return -1; 
 }

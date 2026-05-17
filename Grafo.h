@@ -11,11 +11,14 @@ private:
     Ciudad* ciudades[MAX_NODOS];
     int matriz[MAX_NODOS][MAX_NODOS];
     int cantidadNodos;
+    int obtenerIdCiudad();
+	bool nombreYaExiste(const std::string& nombre);
+	bool coordenadasYaExisten(int x, int y);
 
 public:
     Grafo();
 
-    void agregarCiudad(Ciudad* nuevaCiudad);
+    bool agregarCiudad(Ciudad* nuevaCiudad);
     void conectarRuta(int idOrigen, int idDestino, int distancia);
     void cortarRuta(int idOrigen, int idDestino);
     void imprimirMatriz();

@@ -8,13 +8,17 @@ private:
     std::string nombre;
     int x;
     int y;
+	bool activa; // indica si la ciudad está activa o no
 
 public:
-    Ciudad(int p_id, std::string p_nombre, int p_x, int p_y);
+    Ciudad(std::string p_nombre, int p_x, int p_y);
     int getId();
     std::string getNombre();
     int getX();
     int getY();
+	bool estaActiva(); 
+	void setId(int p_id);
+    void setActiva(bool estado);
 };
 
 #endif
