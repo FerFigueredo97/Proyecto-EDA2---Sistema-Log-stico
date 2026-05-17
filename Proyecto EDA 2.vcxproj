@@ -139,12 +139,14 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Acciones.cpp" />
     <ClCompile Include="Ciudad.cpp" />
     <ClCompile Include="Grafo.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Menu.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Acciones.h" />
     <ClInclude Include="Ciudad.h" />
     <ClInclude Include="Grafo.h" />
     <ClInclude Include="Menu.h" />

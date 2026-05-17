@@ -1,6 +1,7 @@
 #include <iostream>
 #include "Grafo.h"
 #include "Menu.h"
+#include "Acciones.h"
 
 int main() {
     Grafo redLogistica;
@@ -69,10 +70,16 @@ int main() {
     while (seguir) {
         int opcion = mostrarMenu();   // ← la función está disponible
         switch (opcion) {
-        case 1: std::cout << "-> Opción 1 seleccionada.\n"; break;
-        case 2: std::cout << "-> Opción 2 seleccionada.\n"; break;
-        case 3: std::cout << "-> Opción 3 seleccionada.\n"; break;
-        case 4: std::cout << "-> Saliendo...\n"; seguir = false; break;
+        case 1: std::cout << "-> Opción 1 seleccionada.\n";
+            break;
+        case 2: agregarCiudad(redLogistica);
+            break;
+        case 3: std::cout << "-> Opción 2 seleccionada.\n";
+            break;
+        case 4: redLogistica.imprimirMatriz();
+            break;
+        case 5: std::cout << "-> Saliendo...\n"; seguir = false; 
+            break;
         }
     }
 

@@ -10,13 +10,14 @@ int mostrarMenu()
     while (true) {
         std::cout << "\n--- MENU ---\n";
         std::cout << "1. Iniciar viaje\n";
-        std::cout << "2. Indicar ruta interrumpida\n";
-        std::cout << "3. Mostrar matriz\n";
-        std::cout << "4. Salir\n";
+		std::cout << "2. Agregar ciudad\n";
+        std::cout << "3. Indicar ruta interrumpida\n";
+        std::cout << "4. Mostrar matriz\n";
+        std::cout << "5. Salir\n";
         std::cout << "Elija una opcion: ";
 
         if (std::cin >> opcion) {
-            if (opcion >= 1 && opcion <= 4) break;   // opción válida
+            if (opcion >= 1 && opcion <= 5) break;   // opción válida
         }
 
         std::cout << "\n*** Entrada no válida. Elija un número del 1 al 4. ***\n";
