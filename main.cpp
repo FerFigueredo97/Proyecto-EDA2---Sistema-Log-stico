@@ -40,37 +40,37 @@ int main() {
 
  // MENDOZA A GRAL ALVEAR
  // Camino A y C: Mendoza → Las Catitas → Gral Alvear
-    redLogistica.conectarRuta(mendoza->getId(), lasCatitas->getId(), 91);
-    redLogistica.conectarRuta(lasCatitas->getId(), alvear->getId(), 197);
+    redLogistica.conectarRuta(mendoza->getId(), lasCatitas->getId(), 91, "RN7");
+    redLogistica.conectarRuta(lasCatitas->getId(), alvear->getId(), 197, "RP 153");
 
     // Camino B: Mendoza → San Carlos → Gral Alvear
-    redLogistica.conectarRuta(mendoza->getId(), sanCarlos->getId(), 106);
-    redLogistica.conectarRuta(sanCarlos->getId(), alvear->getId(), 216);
+    redLogistica.conectarRuta(mendoza->getId(), sanCarlos->getId(), 106,"RN 40");
+    redLogistica.conectarRuta(sanCarlos->getId(), alvear->getId(), 216, "RN 143");
 
     // GRAL ALVEAR A MALARGUE
     // Camino A: Gral Alvear → San Rafael → Malargue
-    redLogistica.conectarRuta(alvear->getId(), sanRafael->getId(), 70);
-    redLogistica.conectarRuta(sanRafael->getId(), malargue->getId(), 147);
+    redLogistica.conectarRuta(alvear->getId(), sanRafael->getId(), 70, "RN 143");
+    redLogistica.conectarRuta(sanRafael->getId(), malargue->getId(), 147, "RN 144");
 
     // Camino B: Gral Alvear → 25 de Mayo → Malargue
-    redLogistica.conectarRuta(alvear->getId(), mayo->getId(), 305);
-    redLogistica.conectarRuta(mayo->getId(), malargue->getId(), 200);
+    redLogistica.conectarRuta(alvear->getId(), mayo->getId(), 305, "RN 151");
+    redLogistica.conectarRuta(mayo->getId(), malargue->getId(), 200, "RN 40");
 
     // Camino C: Gral Alvear → San Rafael → La Jaula → Malargue
-    redLogistica.conectarRuta(sanRafael->getId(), laJaula->getId(), 89);
-    redLogistica.conectarRuta(laJaula->getId(), malargue->getId(), 50);
+    redLogistica.conectarRuta(sanRafael->getId(), laJaula->getId(), 89, "RP 150");
+    redLogistica.conectarRuta(laJaula->getId(), malargue->getId(), 50, "RP 101");
 
     // MENDOZA A MALARGUE
     // Camino A: Mendoza → Malargue directo
-    redLogistica.conectarRuta(mendoza->getId(), malargue->getId(), 293);
+    redLogistica.conectarRuta(mendoza->getId(), malargue->getId(), 293, "RN 40");
 
     // Camino B: Mendoza → El Sosneado → Malargue
-    redLogistica.conectarRuta(mendoza->getId(), sosneado->getId(), 252);
-    redLogistica.conectarRuta(sosneado->getId(), malargue->getId(), 43);
+    redLogistica.conectarRuta(mendoza->getId(), sosneado->getId(), 252, "RP 101");
+    redLogistica.conectarRuta(sosneado->getId(), malargue->getId(), 43, "RN 40");
 
     // Camino C: Mendoza → La Punta → Malargue
-    redLogistica.conectarRuta(mendoza->getId(), punta->getId(), 234);
-    redLogistica.conectarRuta(punta->getId(), malargue->getId(), 384);
+    redLogistica.conectarRuta(mendoza->getId(), punta->getId(), 234, "RN 7");
+    redLogistica.conectarRuta(punta->getId(), malargue->getId(), 384, "RN 146");
 
 
     // 4. MOSTRAR LA RED

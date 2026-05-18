@@ -4,23 +4,31 @@
 #include <algorithm>
 #include <vector>
 
-
+using namespace std;
 
 Grafo::Grafo() {
     cantidadNodos = 0;
-    //Inicializamos la matriz vacia
+
+    // 1. Le damos tamaño a la matriz dinámica en base a MAX_NODOS
+    matriz.resize(MAX_NODOS, ::vector<Ruta>(MAX_NODOS));
+
+    // 2. Llenamos la matriz vacía, accediendo con el punto (.)
     for (int i = 0; i < MAX_NODOS; i++) {
         ciudades[i] = nullptr;
         for (int j = 0; j < MAX_NODOS; j++) {
             if (i == j) {
-                matriz[i][j] = 0; // Distancia a sí mismo es 0
+                matriz[i][j].distancia = 0; // Distancia a sí mismo es 0
             }
             else {
-                matriz[i][j] = INFINITO; // El resto arranca sin conexión
+                matriz[i][j].distancia = INFINITO; // El resto arranca sin conexión
             }
+            // Agregamos los datos del objeto por defecto
+            matriz[i][j].nombre = "Sin ruta";
+            matriz[i][j].activa = false;
         }
     }
 }
+
 
 int Grafo::obtenerIdCiudad() {
     for (int i = 0; i < MAX_NODOS; i++) {
@@ -34,7 +42,7 @@ int Grafo::obtenerIdCiudad() {
 void Grafo::agregarCiudad(Ciudad* nuevaCiudad) {
     if (cantidadNodos < MAX_NODOS) { 
 		/*if (verificarNombreCiudad(nuevaCiudad->getNombre(), ciudades, cantidadNodos) != -1) {
-			std::cout << "Error: El nombre de la ciudad '" << nuevaCiudad->getNombre() << "' ya existe en el grafo. No se puede agregar.\n";
+			::cout << "Error: El nombre de la ciudad '" << nuevaCiudad->getNombre() << "' ya existe en el grafo. No se puede agregar.\n";
 			return;
 		}*/
         int idLibre = obtenerIdCiudad();
@@ -44,46 +52,56 @@ void Grafo::agregarCiudad(Ciudad* nuevaCiudad) {
     }
 }
 
-void Grafo::conectarRuta(int idOrigen, int idDestino, int distancia) {
-    matriz[idOrigen][idDestino] = distancia;
-    matriz[idDestino][idOrigen] = distancia;
-}
+void Grafo::conectarRuta(int idOrigen, int idDestino, int distancia, string nombreRuta) {
+    // Guardamos distancia, nombre y marcamos como activa (Ida)
+    matriz[idOrigen][idDestino].distancia = distancia;
+    matriz[idOrigen][idDestino].nombre = nombreRuta;
+    matriz[idOrigen][idDestino].activa = true;
 
+    // Repetimos para la vuelta (Vuelta)
+    matriz[idDestino][idOrigen].distancia = distancia;
+    matriz[idDestino][idOrigen].nombre = nombreRuta;
+    matriz[idDestino][idOrigen].activa = true;
+}
 void Grafo::cortarRuta(int idOrigen, int idDestino) {
-    matriz[idOrigen][idDestino] = INFINITO;
-    matriz[idDestino][idOrigen] = INFINITO;
+    // Ante una contingencia, asignamos infinito y marcamos inactiva
+    matriz[idOrigen][idDestino].distancia = INFINITO;
+    matriz[idOrigen][idDestino].activa = false;
+
+    matriz[idDestino][idOrigen].distancia = INFINITO;
+    matriz[idDestino][idOrigen].activa = false;
 }
 
 void Grafo::imprimirMatriz() {
-    std::cout << "\nMatriz de Adyacencia Logistica:\n";
+    cout << "\nMatriz de Adyacencia Logistica:\n";
 
     // 1. Imprimir los nombres de las ciudades arriba (Cabecera de columnas)
-    std::cout << std::setw(20) << " ";
+    cout << setw(20) << " ";
     for (int i = 0; i < cantidadNodos; i++) {
         // Imprimimos el nombre de la ciudad con un ancho fijo para que quede alineado
-        std::cout << std::setw(18) << ciudades[i]->getNombre();
+        cout << setw(18) << ciudades[i]->getNombre();
     }
-    std::cout << "\n";
+    cout << "\n";
 
     // 2. Imprimir las filas con sus nombres y datos
     for (int i = 0; i < cantidadNodos; i++) {
         // Imprimir el nombre de la ciudad a la izquierda (Cabecera de fila)
-        std::cout << std::setw(20) << ciudades[i]->getNombre();
+        cout << setw(20) << ciudades[i]->getNombre();
 
         // Imprimir las distancias o el estado de la ruta
         for (int j = 0; j < cantidadNodos; j++) {
-            if (matriz[i][j] == INFINITO) {
-                std::cout << std::setw(18) << "INF";
+            if (matriz[i][j].distancia == INFINITO) {
+                cout << setw(18) << "INF";
             }
             else {
-                std::cout << std::setw(18) << matriz[i][j];
+                cout << setw(18) << matriz[i][j].distancia;
             }
         }
-        std::cout << "\n";
+        cout << "\n";
     }
 }
 
-std::vector<int> Grafo::calcularRutaMasCorta(int idOrigen, int idDestino) {
+vector<int> Grafo::calcularRutaMasCorta(int idOrigen, int idDestino) {
     // 1. Utilizamos arreglos locales del tamaño MAX_NODOS para mantener la coherencia con tu código
     int distancias[MAX_NODOS];
     int previos[MAX_NODOS];
@@ -123,8 +141,8 @@ std::vector<int> Grafo::calcularRutaMasCorta(int idOrigen, int idDestino) {
         // 4. Actualizar las distancias de las ciudades adyacentes a 'u'
         for (int v = 0; v < cantidadNodos; v++) {
             // Verificamos que no esté visitado, que exista ruta y no sumemos infinito
-            if (!visitados[v] && matriz[u][v] != INFINITO && distancias[u] != INFINITO) {
-                int nuevaDistancia = distancias[u] + matriz[u][v];
+            if (!visitados[v] && matriz[u][v].distancia != INFINITO && distancias[u] != INFINITO) {
+                int nuevaDistancia = distancias[u] + matriz[u][v].distancia;
 
                 // Si la nueva suma es menor a la distancia conocida, actualizamos
                 if (nuevaDistancia < distancias[v]) {
@@ -136,13 +154,13 @@ std::vector<int> Grafo::calcularRutaMasCorta(int idOrigen, int idDestino) {
     }
 
     // 5. Reconstrucción del camino final desde el Destino hacia el Origen
-    std::vector<int> camino;
+    vector<int> camino;
     for (int at = idDestino; at != -1; at = previos[at]) {
         camino.push_back(at);
     }
 
     // Invertimos el vector porque el camino se armó de atrás hacia adelante
-    std::reverse(camino.begin(), camino.end());
+    reverse(camino.begin(), camino.end());
 
     // 6. Validación final por si el destino era inalcanzable (rutas cortadas)
     if (camino.empty() || camino[0] != idOrigen) {
