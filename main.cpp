@@ -80,15 +80,13 @@ int main() {
             break;
         case 2:
             //Alta o baja de ciudad / ruta
-            //altaBajaCiudadRuta(redLogistica);
             break;
         case 3:
-            // 3️⃣ Mostrar la matriz de adyacencia
+            //Mostrar la matriz de adyacencia
             redLogistica.imprimirMatriz();
             break;
         case 4:
             //Agregar una nueva ciudad a la red
-            //agregarCiudadInteractiva(redLogistica);
             break;
         case 5:
             //Salir del programa
