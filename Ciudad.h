@@ -10,11 +10,12 @@ private:
     int y;
 
 public:
-    Ciudad(int p_id, std::string p_nombre, int p_x, int p_y);
+    Ciudad(std::string p_nombre, int p_x, int p_y);
     int getId();
     std::string getNombre();
     int getX();
     int getY();
+    void setId(int p_id);
 };
 
 #endif

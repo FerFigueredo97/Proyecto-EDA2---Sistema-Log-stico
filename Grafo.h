@@ -15,6 +15,7 @@ private:
 public:
     Grafo();
 
+    int obtenerIdCiudad(); // Declaración correcta: sin calificador de clase
     void agregarCiudad(Ciudad* nuevaCiudad);
     void conectarRuta(int idOrigen, int idDestino, int distancia);
     void cortarRuta(int idOrigen, int idDestino);
