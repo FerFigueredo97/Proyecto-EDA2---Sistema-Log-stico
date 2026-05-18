@@ -2,6 +2,7 @@
 #define GRAFO_H
 #include "Ciudad.h"
 #include <iostream>
+#include <vector>
 
 #define MAX_NODOS 50
 #define INFINITO 99999
@@ -20,6 +21,7 @@ public:
     void conectarRuta(int idOrigen, int idDestino, int distancia);
     void cortarRuta(int idOrigen, int idDestino);
     void imprimirMatriz();
+    std::vector<int> calcularRutaMasCorta(int origen, int destino);
 };
 
 #endif
