@@ -32,6 +32,18 @@ public:
     void cortarRuta(int idOrigen, int idDestino);
     void imprimirMatriz();
     std::vector<int> calcularRutaMasCorta(int origen, int destino);
+
+    /// Imprime en consola los IDs y nombres de todas las ciudades registradas.
+    void imprimirCiudades() const;
+
+    /// Devuelve el puntero a la ciudad con el ID indicado (nullptr si no existe).
+    Ciudad* obtenerCiudadPorId(int id) const;
+
+    /// Devuelve la distancia almacenada en la matriz entre dos ciudades.
+    int obtenerDistancia(int idOrigen, int idDestino) const;
+
+    /// Devuelve el nombre de la ruta (ej. "RN 7") entre dos ciudades.
+    std::string obtenerNombreRuta(int idOrigen, int idDestino) const;
 };
 
 #endif

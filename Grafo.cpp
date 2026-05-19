@@ -169,3 +169,39 @@ vector<int> Grafo::calcularRutaMasCorta(int idOrigen, int idDestino) {
 
     return camino;
 }
+
+void Grafo::imprimirCiudades() const {
+    // 1. Cabecera informativa
+    cout << "\nCiudades disponibles (ID - Nombre):\n";
+
+    // 2. Recorremos el arreglo interno hasta la cantidad actual de nodos
+    for (int i = 0; i < cantidadNodos; ++i) {
+        if (ciudades[i] != nullptr) {
+            cout << "  [" << i << "] " << ciudades[i]->getNombre() << '\n';
+        }
+    }
+}
+
+Ciudad* Grafo::obtenerCiudadPorId(int id) const {
+    // Verificamos que el ID esté dentro de los límites y que haya una ciudad asignada.
+    if (id >= 0 && id < MAX_NODOS && ciudades[id] != nullptr) {
+        return ciudades[id];
+    }
+    return nullptr;  // ID inválido
+}
+
+int Grafo::obtenerDistancia(int idOrigen, int idDestino) const {
+    if (idOrigen >= 0 && idOrigen < MAX_NODOS &&
+        idDestino >= 0 && idDestino < MAX_NODOS) {
+        return matriz[idOrigen][idDestino].distancia;
+    }
+    return INFINITO;   // Por seguridad devolvemos INFINITO si los índices son malos.
+}
+
+std::string Grafo::obtenerNombreRuta(int idOrigen, int idDestino) const {
+    if (idOrigen >= 0 && idOrigen < MAX_NODOS &&
+        idDestino >= 0 && idDestino < MAX_NODOS) {
+        return matriz[idOrigen][idDestino].nombre;
+    }
+    return "Sin ruta";
+}
