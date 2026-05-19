@@ -2,24 +2,36 @@
 #define GRAFO_H
 #include "Ciudad.h"
 #include <iostream>
+#include <vector>
+#include <string>   // Necesario para el nombre de la ruta
 
 #define MAX_NODOS 50
 #define INFINITO 99999
 
+using std::string;
+
+// 1. Creamos el objeto Ruta (usamos un struct para facilitar el acceso a sus datos)
+struct Ruta {
+    int distancia;
+    std::string nombre;
+    bool activa;
+};
+
 class Grafo {
 private:
     Ciudad* ciudades[MAX_NODOS];
-    int matriz[MAX_NODOS][MAX_NODOS];
     int cantidadNodos;
+    std::vector<std::vector<Ruta>> matriz;
 
 public:
     Grafo();
 
     int obtenerIdCiudad(); // Declaración correcta: sin calificador de clase
     void agregarCiudad(Ciudad* nuevaCiudad);
-    void conectarRuta(int idOrigen, int idDestino, int distancia);
+    void conectarRuta(int idOrigen, int idDestino, int distancia, string nombreRuta);
     void cortarRuta(int idOrigen, int idDestino);
     void imprimirMatriz();
+    std::vector<int> calcularRutaMasCorta(int origen, int destino);
 };
 
 #endif

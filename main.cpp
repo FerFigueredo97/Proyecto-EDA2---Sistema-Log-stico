@@ -19,8 +19,6 @@ int main() {
     Ciudad* sosneado = new Ciudad("El Sosneado", 300, 150);
     Ciudad* malargue = new Ciudad("Malargue", 100, 500);
 
-    // Nota: El ID de cada ciudad corresponde a su posición en el arreglo del grafo, lo que facilita la conexión de rutas posteriormente. (lo escribio la IA, no yo)
-
     // 2. AGREGARLAS AL GRAFO
     redLogistica.agregarCiudad(mendoza);
     redLogistica.agregarCiudad(lasCatitas);
@@ -33,45 +31,40 @@ int main() {
     redLogistica.agregarCiudad(sosneado);
     redLogistica.agregarCiudad(malargue);
 
-
-
-
     // 3. CARGAR LAS RUTAS
-
- // MENDOZA A GRAL ALVEAR
- // Camino A y C: Mendoza → Las Catitas → Gral Alvear
-    redLogistica.conectarRuta(mendoza->getId(), lasCatitas->getId(), 91);
-    redLogistica.conectarRuta(lasCatitas->getId(), alvear->getId(), 197);
+    // MENDOZA A GRAL ALVEAR
+    // Camino A y C: Mendoza → Las Catitas → Gral Alvear
+    redLogistica.conectarRuta(mendoza->getId(), lasCatitas->getId(), 91, "RN7");
+    redLogistica.conectarRuta(lasCatitas->getId(), alvear->getId(), 197, "RP 153");
 
     // Camino B: Mendoza → San Carlos → Gral Alvear
-    redLogistica.conectarRuta(mendoza->getId(), sanCarlos->getId(), 106);
-    redLogistica.conectarRuta(sanCarlos->getId(), alvear->getId(), 216);
+    redLogistica.conectarRuta(mendoza->getId(), sanCarlos->getId(), 106, "RN 40");
+    redLogistica.conectarRuta(sanCarlos->getId(), alvear->getId(), 216, "RN 143");
 
     // GRAL ALVEAR A MALARGUE
     // Camino A: Gral Alvear → San Rafael → Malargue
-    redLogistica.conectarRuta(alvear->getId(), sanRafael->getId(), 70);
-    redLogistica.conectarRuta(sanRafael->getId(), malargue->getId(), 147);
+    redLogistica.conectarRuta(alvear->getId(), sanRafael->getId(), 70, "RN 143");
+    redLogistica.conectarRuta(sanRafael->getId(), malargue->getId(), 147, "RN 144");
 
     // Camino B: Gral Alvear → 25 de Mayo → Malargue
-    redLogistica.conectarRuta(alvear->getId(), mayo->getId(), 305);
-    redLogistica.conectarRuta(mayo->getId(), malargue->getId(), 200);
+    redLogistica.conectarRuta(alvear->getId(), mayo->getId(), 305, "RN 151");
+    redLogistica.conectarRuta(mayo->getId(), malargue->getId(), 200, "RN 40");
 
     // Camino C: Gral Alvear → San Rafael → La Jaula → Malargue
-    redLogistica.conectarRuta(sanRafael->getId(), laJaula->getId(), 89);
-    redLogistica.conectarRuta(laJaula->getId(), malargue->getId(), 50);
+    redLogistica.conectarRuta(sanRafael->getId(), laJaula->getId(), 89, "RP 150");
+    redLogistica.conectarRuta(laJaula->getId(), malargue->getId(), 50, "RP 101");
 
     // MENDOZA A MALARGUE
     // Camino A: Mendoza → Malargue directo
-    redLogistica.conectarRuta(mendoza->getId(), malargue->getId(), 293);
+    redLogistica.conectarRuta(mendoza->getId(), malargue->getId(), 293, "RN 40");
 
     // Camino B: Mendoza → El Sosneado → Malargue
-    redLogistica.conectarRuta(mendoza->getId(), sosneado->getId(), 252);
-    redLogistica.conectarRuta(sosneado->getId(), malargue->getId(), 43);
+    redLogistica.conectarRuta(mendoza->getId(), sosneado->getId(), 252, "RP 101");
+    redLogistica.conectarRuta(sosneado->getId(), malargue->getId(), 43, "RN 40");
 
     // Camino C: Mendoza → La Punta → Malargue
-    redLogistica.conectarRuta(mendoza->getId(), punta->getId(), 234);
-    redLogistica.conectarRuta(punta->getId(), malargue->getId(), 384);
-
+    redLogistica.conectarRuta(mendoza->getId(), punta->getId(), 234, "RN 7");
+    redLogistica.conectarRuta(punta->getId(), malargue->getId(), 384, "RN 146");
 
     // 4. MOSTRAR LA RED
     std::cout << "--- ESTADO INICIAL DE LA RED LOGISTICA ---\n";
@@ -79,14 +72,31 @@ int main() {
 
     bool seguir = true;
     while (seguir) {
-        int opcion = mostrarMenu();   // ← la función está disponible
+        int opcion = mostrarMenu();
         switch (opcion) {
-        case 1: std::cout << "-> Opción 1 seleccionada.\n"; break;
-        case 2: std::cout << "-> Opción 2 seleccionada.\n"; break;
-        case 3: std::cout << "-> Opción 3 seleccionada.\n"; break;
-        case 4: std::cout << "-> Saliendo...\n"; seguir = false; break;
+        case 1:
+            //Iniciar viaje (ruta más corta)
+            //iniciarViaje(redLogistica);
+            break;
+        case 2:
+            //Alta o baja de ciudad / ruta
+            break;
+        case 3:
+            //Mostrar la matriz de adyacencia
+            redLogistica.imprimirMatriz();
+            break;
+        case 4:
+            //Agregar una nueva ciudad a la red
+            break;
+        case 5:
+            //Salir del programa
+            std::cout << "-> Saliendo...\n";
+            seguir = false;
+            break;
+        default:
+            std::cout << "Opción no reconocida. Intente de nuevo.\n";
+            break;
         }
     }
-
     return 0;
 }
