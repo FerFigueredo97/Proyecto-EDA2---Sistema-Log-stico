@@ -64,12 +64,18 @@ void Grafo::conectarRuta(int idOrigen, int idDestino, int distancia, string nomb
     matriz[idDestino][idOrigen].activa = true;
 }
 void Grafo::cortarRuta(int idOrigen, int idDestino) {
-    // Ante una contingencia, asignamos infinito y marcamos inactiva
-    matriz[idOrigen][idDestino].distancia = INFINITO;
+    // Ante una contingencia la marcamos inactiva
     matriz[idOrigen][idDestino].activa = false;
-
-    matriz[idDestino][idOrigen].distancia = INFINITO;
     matriz[idDestino][idOrigen].activa = false;
+}
+
+void Grafo::habilitarRuta(int idOrigen, int idDestino) {
+    matriz[idOrigen][idDestino].activa = true;
+    matriz[idDestino][idOrigen].activa = true;
+}
+
+bool Grafo::rutaActiva(int idOrigen, int idDestino) const {
+    return matriz[idOrigen][idDestino].activa;
 }
 
 void Grafo::imprimirMatriz() {
@@ -141,7 +147,8 @@ vector<int> Grafo::calcularRutaMasCorta(int idOrigen, int idDestino) {
         // 4. Actualizar las distancias de las ciudades adyacentes a 'u'
         for (int v = 0; v < cantidadNodos; v++) {
             // Verificamos que no esté visitado, que exista ruta y no sumemos infinito
-            if (!visitados[v] && matriz[u][v].distancia != INFINITO && distancias[u] != INFINITO) {
+            if (!visitados[v] && matriz[u][v].distancia != INFINITO && distancias[u] != INFINITO &&
+                matriz[u][v].activa == true) {
                 int nuevaDistancia = distancias[u] + matriz[u][v].distancia;
 
                 // Si la nueva suma es menor a la distancia conocida, actualizamos

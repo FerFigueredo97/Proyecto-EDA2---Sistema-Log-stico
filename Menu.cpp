@@ -1,5 +1,4 @@
-// menu.cpp
-#include "Menu.h"     // Necesario para que el compilador vea la declaración
+#include "Menu.h"     
 #include <limits>
 #include <ios>
 #include <iostream>
@@ -10,7 +9,7 @@ int mostrarMenu()
     while (true) {
         std::cout << "\n--- MENU ---\n";
         std::cout << "1. Iniciar viaje\n";
-        std::cout << "2. Alta o baja de ciudad/ruta\n";
+        std::cout << "2. Habilitar/deshabilitar ruta\n";
         std::cout << "3. Mostrar matriz\n";
         std::cout << "4. Agregar ciudad\n";
         std::cout << "5. Salir\n";

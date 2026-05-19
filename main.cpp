@@ -2,6 +2,7 @@
 #include "Grafo.h"
 #include "Menu.h"
 #include "Viaje.h" 
+#include "AltaBaja.h"
 
 int main() {
     Grafo redLogistica;
@@ -86,7 +87,8 @@ int main() {
             iniciarViaje(redLogistica);
             break;
         case 2:
-            //Alta o baja de ciudad / ruta
+            //Habilitar/deshabilitar ruta
+            gestionarRuta(redLogistica);
             break;
         case 3:
             //Mostrar la matriz de adyacencia

@@ -12,9 +12,9 @@ using std::string;
 
 // 1. Creamos el objeto Ruta (usamos un struct para facilitar el acceso a sus datos)
 struct Ruta {
-    int distancia;
-    std::string nombre;
-    bool activa;
+    int distancia = INFINITO;
+    std::string nombre = "Sin Ruta";
+    bool activa = false;
 };
 
 class Grafo {
@@ -26,10 +26,12 @@ private:
 public:
     Grafo();
 
-    int obtenerIdCiudad(); // Declaración correcta: sin calificador de clase
+    int obtenerIdCiudad();
     void agregarCiudad(Ciudad* nuevaCiudad);
     void conectarRuta(int idOrigen, int idDestino, int distancia, string nombreRuta);
     void cortarRuta(int idOrigen, int idDestino);
+    void habilitarRuta(int idOrigen, int idDestino);
+    bool rutaActiva(int idOrigen, int idDestino) const;
     void imprimirMatriz();
     std::vector<int> calcularRutaMasCorta(int origen, int destino);
 
