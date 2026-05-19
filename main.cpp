@@ -11,6 +11,7 @@ int main() {
     // (Las coordenadas X e Y son inventadas por ahora, se ajustarán cuando pongamos el TImage).
     Ciudad* mendoza = new Ciudad("Mendoza Capital", 100, 100);
     Ciudad* lasCatitas = new Ciudad("Las Catitas", 200, 100);
+    Ciudad* mirador = new Ciudad("El Mirador", 100, 150);
     Ciudad* sanCarlos = new Ciudad("San Carlos", 100, 200);
     Ciudad* alvear = new Ciudad("Gral Alvear", 250, 350);
     Ciudad* mayo = new Ciudad("25 de Mayo", 150, 350);
@@ -23,6 +24,7 @@ int main() {
     // 2. AGREGARLAS AL GRAFO
     redLogistica.agregarCiudad(mendoza);
     redLogistica.agregarCiudad(lasCatitas);
+    redLogistica.agregarCiudad(mirador);
     redLogistica.agregarCiudad(sanCarlos);
     redLogistica.agregarCiudad(alvear);
     redLogistica.agregarCiudad(mayo);
@@ -34,13 +36,17 @@ int main() {
 
     // 3. CARGAR LAS RUTAS
     // MENDOZA A GRAL ALVEAR
-    // Camino A y C: Mendoza → Las Catitas → Gral Alvear
+    // Camino A Mendoza → Las Catitas → Gral Alvear
     redLogistica.conectarRuta(mendoza->getId(), lasCatitas->getId(), 91, "RN7");
     redLogistica.conectarRuta(lasCatitas->getId(), alvear->getId(), 197, "RP 153");
 
     // Camino B: Mendoza → San Carlos → Gral Alvear
     redLogistica.conectarRuta(mendoza->getId(), sanCarlos->getId(), 106, "RN 40");
     redLogistica.conectarRuta(sanCarlos->getId(), alvear->getId(), 216, "RN 143");
+
+    // Camino C: Mendoza → El Mirador → Gral Alvear
+    redLogistica.conectarRuta(mendoza->getId(), mirador->getId(), 115, "RN 71");
+    redLogistica.conectarRuta(mirador->getId(), alvear->getId(), 175, "RN 153");
 
     // GRAL ALVEAR A MALARGUE
     // Camino A: Gral Alvear → San Rafael → Malargue
