@@ -143,11 +143,13 @@
     <ClCompile Include="Grafo.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Menu.cpp" />
+    <ClCompile Include="Viaje.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Ciudad.h" />
     <ClInclude Include="Grafo.h" />
     <ClInclude Include="Menu.h" />
+    <ClInclude Include="Viaje.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include=".gitignore" />

@@ -1,6 +1,7 @@
 #include <iostream>
 #include "Grafo.h"
 #include "Menu.h"
+#include "Viaje.h" 
 
 int main() {
     Grafo redLogistica;
@@ -76,7 +77,7 @@ int main() {
         switch (opcion) {
         case 1:
             //Iniciar viaje (ruta más corta)
-            //iniciarViaje(redLogistica);
+            iniciarViaje(redLogistica);
             break;
         case 2:
             //Alta o baja de ciudad / ruta
